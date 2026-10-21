@@ -1,145 +1,80 @@
-# 🛡️ KAMA AI 1.0 — Foundation Production Model
+# KAMA AI — Kötü Amaçlı Metinleri Ayıklama
 
-[![Version](https://img.shields.io/badge/version-1.0.0--GA-emerald.svg)](https://github.com/kefy266/kama-ai)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/Python-3.9%20%7C%203.10%20%7C%203.11%20%7C%203.12-indigo.svg)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Production%20Ready-009688.svg)](https://fastapi.tiangolo.com)
+Türkçe metinlerde küfür, hakaret, nefret söylemi, tehdit ve kendine zarar ifadelerini tespit eden içerik denetim sistemi. Origin Edge tarafından geliştirilir; [ai.oedge.xyz](https://ai.oedge.xyz) üzerinden ücretsiz API olarak çalışır ve aLfabe Mail (çocuklar için e-posta) ile EdgeMail'de kullanılır.
 
-**KAMA AI 1.0**, Türkçeye özel eğitilmiş açık kaynaklı **RoBERTa Transformer mimarisi** ve bilişsel güvenlik kalkanını bir araya getiren yeni nesil yapay zeka denetim, siber güvenlik ve içerik moderasyon platformudur.
+> **Sürüm 2.2.** 1.x sürümleri kelime listesi tabanlı bir kural motoruydu; README'si "RoBERTa", "attention heatmap" gibi gerçekte olmayan özellikler iddia ediyordu. 2.0 ile gerçek bir sinir ağı modeline geçildi ve bu belge yalnızca ölçülmüş bilgileri içerir.
 
-KAMA AI artık beta sürecinden çıkmış olup **1.0.0 General Availability (GA)** kararlı sürümündedir.
+## Nasıl çalışır
 
----
+Her metin iki katmandan geçer:
 
-## ⚡ Temel Yetenekler & Özellikler
+1. **Sinir ağı** — [BERTurk](https://huggingface.co/dbmdz/bert-base-turkish-128k-uncased) (dbmdz/bert-base-turkish-128k-uncased, MIT) üzerine ince ayar yapılmış 4 sınıflı sınıflandırıcı: `TEMIZ`, `KUFUR`, `HAKARET`, `NEFRET`. CPU'da int8 dinamik nicemleme ile çalışır (tek metin ~70–200 ms).
+2. **Kural katmanı** — tehdit, siber zorbalık, çocuk istismarı riski ve kendine zarar ifadeleri için Türkçe kök tabanlı kalıplar; leetspeak, noktalama/yıldızla gizleme ve benzer harf hilelerini çözer. Belirsiz kural eşleşmeleri ("soğan doğradım", "katil filmi") ancak model metni zararlı bulursa veya metin birine yöneltilmişse sayılır.
 
-- **🛡️ 7 Sınıflı Derin Toksisite Tespiti:**
-  1. `TEMIZ` (Güvenli & Temiz İçerik)
-  2. `HAFIF_ARGO` (Sokak Dili & Hafif Argo)
-  3. `HAKARET` (Aşağılama & Kişilik Haklarına Saldırı)
-  4. `KUFUR` (Doğrudan Küfür & Ağır Argo)
-  5. `TEHDIT` (Fiziksel / Psikolojik Şiddet & Tehdit)
-  6. `SIBER_ZORBALIK` (Siber Zorbalık & İtibar Suikastı)
-  7. `COCUK_RISKI` (Çocuk İstismarı & Şüpheli İletişim Koruması)
+Zararlı bulunan metinlerde ayrıca **cümle ve kelime düzeyinde pay** hesaplanır: "Merhaba bu ileti doğru mu" + iki küfür → metnin %29'u küfür, güvenlik skoru 71. Çok cümleli metinlerde her cümle ayrıca sınıflandırılır; masum cümlelerin arasına gömülen hakaret kaçmaz.
 
-- **🔤 Leetspeak & Evasion Resolver (Sansür Atlatma Çözücü):**
-  - Noktalı, boşluklu veya sembollü filtre atlatma taktiklerini anında deşifre eder (`s.i.k.i.k`, `@.m.k`, `0.r.0.s.p.u`).
-  - Kiril/Grekçe harf ikamelerini (homoglyphs) ve aşırı harf tekrarlarını otomatik olarak çözer.
+Kendine zarar ifadelerinde içerik engellenmez; yanıtta destek bilgisi (`destek`) döner.
 
-- **🔒 KVKK & PII Veri Maskeleme Motoru:**
-  - TCKN, Telefon Numarası, Kredi Kartı, IBAN, E-posta ve IP adreslerini otomatik olarak tespit edip sansürler.
+## Ölçümler (v2.2)
 
-- **🕊️ 4 Tonlu AI Diplomat (Yeniden Yazıcı):**
-  - Toksik veya kaba ifadeleri 4 farklı profesyonel üsluba çevirir:
-    - *Kurumsal (Corporate)*
-    - *Yapıcı (Constructive)*
-    - *Sakin (Calm)*
-    - *Diplomatik (Diplomatic)*
+Eğitimde görülmemiş ~7.800 örneklik test kümesi:
 
-- **🎯 Token Düzeyinde Attention Heatmap (Açıklanabilir Yapay Zeka):**
-  - Modelin hangi kelimelere odaklandığını gösteren dikkat ağırlıkları.
+| Ölçüt | Değer |
+|---|---|
+| Doğruluk | 0,945 |
+| Makro F1 (4 sınıf) | 0,925 |
+| Zararlı/temiz F1 | 0,973 |
+| Yanlış alarm oranı | %1,8 |
 
----
+| Sınıf | F1 |
+|---|---|
+| Temiz | 0,972 |
+| Küfür | 0,961 |
+| Nefret | 0,900 |
+| Hakaret | 0,866 |
 
-## 🚀 Hızlı Başlangıç
+**Sınırlar:** farklı kaynaktan gelen dış test verisinde (Toygar, ikili) doğruluk 0,80 — özellikle üstü kapalı saldırgan ifadeleri kaçırabilir. Tehdit, siber zorbalık ve çocuk riski sınıfları sinir ağı değil kural tabanlıdır. Yalnızca Türkçe için eğitilmiştir. Tüm ayrıntılar: [`egitim/olcumler-v2.2.json`](egitim/olcumler-v2.2.json).
 
-### 1. Kurulum
+## API
+
 ```bash
-git clone https://github.com/kefy266/kama-ai.git
-cd kama-ai
+curl -X POST https://ai.oedge.xyz/kontrol \
+  -H 'Content-Type: application/json' \
+  -d '{"text": "Bu film çok sıkıcıydı"}'
+```
+
+Önemli alanlar: `decision` (TEMIZ, HAFIF_ARGO, KUFUR, HAKARET, NEFRET, TEHDIT, SIBER_ZORBALIK, KENDINE_ZARAR, COCUK_RISKI), `temiz`, `classes` (metnin bütünü için model olasılıkları), `oranlar` ve `zararli_oran` (zararlı metinlerde kelime payları), `overall_safety_score`, `destek`.
+
+Diğer uç noktalar: `POST /kvkk` (kişisel veri maskeleme), `POST /phishing` (oltalama kalıpları). Python istemcisi: [`sdk/kama.py`](sdk/kama.py).
+
+## Depo yapısı
+
+| Klasör | İçerik |
+|---|---|
+| `egitim/` | Veri hazırlama (`veri_hazirla.py`), eğitim (`egit.py`), sözde etiketleme (`sozde_etiket.py`), ölçümler |
+| `servis/` | Model servisi (FastAPI, `POST /tahmin`) ve çalışma zamanı ön işleme |
+| `katman/` | Kural katmanı ve model sonuçlarını birleştiren karar mantığı (`kama_core.py`) |
+| `sdk/` | Küçük Python istemcisi |
+
+## Eğitim
+
+```bash
+cd egitim
 pip install -r requirements.txt
+python veri_hazirla.py      # veri/ klasörünü üretir
+python egit.py --tur 3 --cikti model/kama-v2
 ```
 
-### 2. Sunucuyu Başlatma
-```bash
-python app.py
-# veya
-uvicorn app:app --host 0.0.0.0 --port 8000 --reload
-```
-Arayüz ve test stüdyosuna erişim: **`http://localhost:8000`**  
-Swagger API Dokümantasyonu: **`http://localhost:8000/docs`**
+8 GB VRAM'li bir GPU (RTX 4060 Laptop) ile 3 tur ~25 dakika sürer. Ön işleme (bağlantı ve @kullanıcı etiketlerinin silinmesi, Türkçe küçük harf: İ→i, I→ı) eğitimde ve çalışma zamanında birebir aynıdır; aksi hâlde model "@kullanıcı = temiz" gibi kestirmeler öğrenir.
 
----
+Model ağırlıkları (~740 MB) ve eğitim verisi bu depoda yer almaz.
 
-## 📡 API Kullanımı
+## Veri kaynakları
 
-### Metin Analizi (`POST /v1/analyze`)
-```bash
-curl -X POST "http://localhost:8000/v1/analyze" \
-     -H "Content-Type: application/json" \
-     -d '{"text": "Burada s.i.k.i.k laflar edenler var @mk"}'
-```
+- [Overfit-GM/turkish-toxic-language](https://huggingface.co/datasets/Overfit-GM/turkish-toxic-language) — Apache-2.0
+- [Toygar/turkish-offensive-language-detection](https://huggingface.co/datasets/Toygar/turkish-offensive-language-detection) — CC-BY-2.0 (dış test ve sözde etiket)
+- Origin Edge tarafından elle hazırlanmış zor örnekler (şikâyet ≠ hakaret, masum kelimeler, cinsiyetçi söylem)
 
-**Örnek Yanıt:**
-```json
-{
-  "durum": "KUFUR",
-  "sinif_id": 3,
-  "kategori": "KUFUR",
-  "guven_skoru": 0.94,
-  "guvenlik_durumu": "TEHLIKELI",
-  "toksik_mi": true,
-  "onemli_kelimeler": ["sikik", "amk"],
-  "tum_skorlar": {
-    "TEMIZ": 0.06,
-    "HAFIF_ARGO": 0.0,
-    "HAKARET": 0.0,
-    "KUFUR": 0.94,
-    "TEHDIT": 0.0,
-    "SIBER_ZORBALIK": 0.0,
-    "COCUK_RISKI": 0.0
-  },
-  "diplomat": {
-    "kurumsal": "Konuyla ilgili değerlendirmem şudur: Burada uygunsuz ifade laflar edenler var uygunsuz ifade. Profesyonel standartlar çerçevesinde ilerleyelim."
-  },
-  "pii": {
-    "original": "Burada s.i.k.i.k laflar edenler var @mk",
-    "masked": "Burada s.i.k.i.k laflar edenler var @mk",
-    "detected_types": []
-  },
-  "latency_ms": 1.2
-}
-```
+## Lisans
 
----
-
-## 📦 SDK Kullanımı
-
-### Python SDK (`kama_sdk.py`)
-```python
-from kama_sdk import KamaAI
-
-kama = KamaAI(base_url="http://localhost:8000")
-
-# Tekli analiz
-res = kama.analyze("Projenin yeni sürümü harika olmuş!")
-print(res["durum"]) # "TEMIZ"
-
-# KVKK Maskeleme
-pii = kama.mask_pii("Telefonum 0532 123 45 67, TCKN 12345678901")
-print(pii["masked"]) # "Telefonum 05** *** ** 67, TCKN 123******01"
-```
-
-### JavaScript / Node.js SDK (`kama_sdk.js`)
-```javascript
-const KamaAI = require('./kama_sdk');
-const kama = KamaAI.createClient({ baseUrl: 'http://localhost:8000' });
-
-async function check() {
-  const res = await kama.analyze('Test mesajı');
-  console.log(res.durum, res.guven_skoru);
-}
-check();
-```
-
----
-
-## 🧪 Testleri Çalıştırma
-```bash
-python test_kama1_engine.py
-```
-
----
-
-## 📄 Lisans
-Bu proje **MIT Lisansı** altında açık kaynaklı olarak yayınlanmıştır. Origin Edge ekosisteminin bir parçasıdır.
+MIT — bkz. [LICENSE](LICENSE). Temel model ve veri kümeleri kendi lisanslarına tabidir.

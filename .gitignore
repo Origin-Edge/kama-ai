@@ -52,3 +52,9 @@ totp_users.json
 *.safetensors
 snapshots/
 checkpoints/
+
+# Eğitim verisi ve model çıktıları depoya girmez
+veri/
+model/
+*.log
+*.jsonl

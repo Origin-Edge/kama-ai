@@ -1,0 +1,97 @@
+{
+  "model": "KAMA AI v2 — Kötü Amaçlı Metinleri Ayıklama",
+  "temel_model": "dbmdz/bert-base-turkish-128k-uncased",
+  "siniflar": [
+    "TEMIZ",
+    "KUFUR",
+    "HAKARET",
+    "NEFRET"
+  ],
+  "egitim_adedi": 75966,
+  "gecmis": [
+    {
+      "tur": 1,
+      "kayip": 0.0519,
+      "dogrulama_makro_f1": 0.92,
+      "dogrulama_dogruluk": 0.9443
+    }
+  ],
+  "test": {
+    "dogruluk": 0.9449,
+    "makro_f1": 0.9245,
+    "sinif": {
+      "TEMIZ": {
+        "kesinlik": 0.9623,
+        "duyarlilik": 0.9822,
+        "f1": 0.9721,
+        "adet": 3764
+      },
+      "KUFUR": {
+        "kesinlik": 0.9589,
+        "duyarlilik": 0.9621,
+        "f1": 0.9605,
+        "adet": 1820
+      },
+      "HAKARET": {
+        "kesinlik": 0.8948,
+        "duyarlilik": 0.8383,
+        "f1": 0.8656,
+        "adet": 1076
+      },
+      "NEFRET": {
+        "kesinlik": 0.9064,
+        "duyarlilik": 0.8933,
+        "f1": 0.8998,
+        "adet": 1106
+      }
+    },
+    "ikili": {
+      "kesinlik": 0.9829,
+      "duyarlilik": 0.9638,
+      "f1": 0.9733,
+      "yanlis_pozitif_orani": 0.0178
+    },
+    "karisiklik": [
+      [
+        3697,
+        2,
+        44,
+        21
+      ],
+      [
+        10,
+        1751,
+        25,
+        34
+      ],
+      [
+        95,
+        32,
+        902,
+        47
+      ],
+      [
+        40,
+        41,
+        37,
+        988
+      ]
+    ]
+  },
+  "dis_test_toygar_ikili": {
+    "dogruluk": 0.8028,
+    "kesinlik": 0.8045,
+    "duyarlilik": 0.5008,
+    "f1": 0.6173,
+    "adet": 3803
+  },
+  "ayarlar": {
+    "tur": 1,
+    "paket": 32,
+    "uzunluk": 128,
+    "oran": 1e-05,
+    "cikti": "model/kama-v22",
+    "baslangic": "model/kama-v21"
+  },
+  "tarih": "2026-10-20 17:29"
+}
