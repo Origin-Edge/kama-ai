@@ -81,7 +81,7 @@ ALTIN=altin_test_2.txt python altin_degerlendir.py model/kama-v3c --hatalar
 
 8 GB VRAM'li bir GPU (RTX 4060 Laptop) ile 3 tur ~25 dakika sürer. İsteğe bağlı yerel dil modeli etiketlemesi (`hat2.sh`, Ollama + qwen3:8b) veriyi dışarı göndermez; 16 GB RAM'li bir dizüstünde belleği zorladığı için 1.1.1 eğitiminde kullanılmadı.
 
-Model ağırlıkları (~700 MB) ve eğitim verisi bu depoda yer almaz.
+Model ağırlıkları (~700 MB) bu depoda değil, Hugging Face'te: [originedge/kama-1.1.1](https://huggingface.co/originedge/kama-1.1.1). Eğitim verisi depoda yer almaz.
 
 ## Veri kaynakları
 
