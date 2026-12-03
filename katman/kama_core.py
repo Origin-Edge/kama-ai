@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-KAMA AI 2 — Kötü Amaçlı Metinleri Ayıklama
-Sinir ağı: BERTurk (dbmdz/bert-base-turkish-128k-uncased) üzerine ince ayarlı 4 sınıflı sınıflandırıcı
-(TEMIZ / KUFUR / HAKARET / NEFRET), servis/app.py ile ayrı bir süreçte çalışır (KAMA_MODEL_URL).
-Kural katmanı: tehdit, siber zorbalık, çocuk riski, kendine zarar, argo ve sansür atlatma çözücü;
-belirsiz kural eşleşmeleri model skoruyla doğrulanır. Model ulaşılamazsa yalnızca kural katmanı çalışır.
+KAMA AI 1.1.1 — Kötü Amaçlı Metinleri Ayıklama
+Sinir ağı: BERTurk (dbmdz/bert-base-turkish-128k-uncased) üzerine ince ayarlı ÇOK ETİKETLİ sınıflandırıcı
+(KUFUR / HAKARET / NEFRET / TEHDIT / SIBER_ZORBALIK / KENDINE_ZARAR), VDS2'deki kama-model servisinde çalışır.
+Model skorları eşiğe göre ölçeklenmiş gelir: her etikette 0,5 = karar eşiği.
+Kural katmanı artık yardımcı: çocuk riski, hafif argo, sansür atlatma çözücü, kendine zarar güvenlik ağı;
+tehdit/zorbalık kuralları yalnız model de olasılık görüyorsa sayılır. Model ulaşılamazsa yalnızca kural katmanı çalışır.
 """
 
 import json
@@ -20,29 +21,24 @@ from typing import Dict, List, Any, Optional, Tuple
 # ── 1. MODEL BİLGİSİ (ölçümler: kama-ai/model/kama-v22/olcumler.json) ─
 MODEL_INFO = {
     "name": "KAMA AI — Kötü Amaçlı Metinleri Ayıklama",
-    "version": "2.2.0",
+    "version": "1.1.1",
     "base_model": "dbmdz/bert-base-turkish-128k-uncased (BERTurk, MIT)",
-    "architecture": "BERT-base ince ayarlı dizi sınıflandırıcı (int8 nicemlenmiş, CPU) + kural katmanı",
-    "description": "Türkçe metinlerde küfür, hakaret ve nefret söylemini sinir ağıyla; tehdit, siber zorbalık, çocuk riski ve kendine zarar ifadelerini kural katmanıyla tespit eder.",
+    "architecture": "BERT-base ince ayarlı çok etiketli sınıflandırıcı (int8 nicemlenmiş, CPU) + yardımcı kural katmanı",
+    "description": "Türkçe metinlerde küfür, hakaret, nefret söylemi, tehdit, siber zorbalık ve kendine zarar ifadelerini tek bir sinir ağıyla tespit eder; bir metin birden çok sınıfa girebilir.",
     "classes": ["TEMIZ", "HAFIF_ARGO", "HAKARET", "KUFUR", "NEFRET", "TEHDIT", "SIBER_ZORBALIK", "KENDINE_ZARAR", "COCUK_RISKI"],
-    "model_classes": ["TEMIZ", "KUFUR", "HAKARET", "NEFRET"],
+    "model_classes": ["KUFUR", "HAKARET", "NEFRET", "TEHDIT", "SIBER_ZORBALIK", "KENDINE_ZARAR"],
     "training_data": [
-        "Overfit-GM/turkish-toxic-language (Apache-2.0)",
-        "Toygar/turkish-offensive-language-detection (CC-BY-2.0, dış test + sözde etiket)",
-        "Origin Edge elle hazırlanmış zor örnekler"
+        "Overfit-GM/turkish-toxic-language (Apache-2.0) — yalnız özgün Türkçe kaynaklar, çeviri Jigsaw çıkarıldı",
+        "Toygar/turkish-offensive-language-detection (CC-BY-2.0)",
+        "Zararlı örneklerin türü yerel bir dil modeliyle yeniden etiketlendi (veri dışarı gönderilmedi)",
+        "Origin Edge elle yazılmış tehdit, zorbalık, kendine zarar ve zor temiz örnekler"
     ],
-    "metrics": {
-        "test_accuracy": 0.9449,
-        "test_macro_f1": 0.9245,
-        "harmful_vs_clean_f1": 0.9733,
-        "false_positive_rate": 0.0178,
-        "external_test_accuracy_toygar": 0.8028,
-        "note": "Test kümesi eğitimde görülmemiş ~7.8 bin örnek; dış test farklı kaynaktan ikili (saldırgan/değil) veri."
-    },
+    "metrics": {"test_set": "Origin Edge elle etiketli 315 Türkçe cümle (eğitimde kullanılmadı)", "harmful_vs_clean_accuracy": 0.975, "false_alarms": 3, "missed": 5, "f1": {"KUFUR": 0.9, "HAKARET": 0.88, "NEFRET": 0.96, "TEHDIT": 0.86, "SIBER_ZORBALIK": 0.96, "KENDINE_ZARAR": 0.97}},
     "features": [
-        "Sinir ağı ile küfür / hakaret / nefret sınıflandırması (4 sınıf, olasılıklı)",
+        "Tek sinir ağıyla 6 zararlı sınıf, çok etiketli ve olasılıklı",
+        "Eleştiri ile hakaret, mecaz ile tehdit, kimlikten bahsetmek ile nefret ayrımı",
         "Leetspeak, homoglyph, asteriks ve Unicode birleşik karakter atlatma çözücü",
-        "Kural katmanı: tehdit, siber zorbalık, çocuk riski, kendine zarar (model doğrulamalı)",
+        "Kendine zarar içeren metinlerde destek bilgisi",
         "KVKK / PII maskeleme (TCKN, IBAN, kart, telefon, e-posta)",
         "Oltalama (phishing) filtresi"
     ],
@@ -404,6 +400,10 @@ def _kural_analizi(raw_text: str) -> Dict[str, Any]:
 
 # ── 5. SİNİR AĞI (kama-model servisi) ──────────────────────────────────
 KAMA_MODEL_URL = os.environ.get("KAMA_MODEL_URL", "").rstrip("/")
+# Sınıf başına karar eşiği. Hakaret en zayıf sınıf (F1 0,87): sitem/duygusal cümleler ("gittiysen gelme")
+# %50-80 arası hakaret skoru alabiliyor. Test kümesinde 0,80: yanlış alarm %1,78 → %1,54, yakalama %96,2 → %95,3.
+# KAMA 1.1: model skorları eşiğe göre ölçeklenmiş gelir, bu yüzden her sınıfta karar eşiği 0,5'tir.
+SINIF_ESIK = {"KUFUR": 0.5, "HAKARET": 0.5, "NEFRET": 0.5, "TEHDIT": 0.5, "SIBER_ZORBALIK": 0.5, "KENDINE_ZARAR": 0.5}
 KAMA_SERVIS_ANAHTAR = os.environ.get("KAMA_SERVIS_ANAHTAR", "")
 _model_durum = {"son_hata": 0.0}
 
@@ -462,6 +462,9 @@ def _birlestir(raw_text: str, kural: Dict[str, Any], olas: Optional[List[Dict[st
         kural["model"] = {"kullanildi": False, "surum": None, "sinir_agi": None}
         return kural
 
+    if "TEHDIT" in olas[0]:
+        return _birlestir_v11(raw_text, kural, olas, metin, kendine_zarar)
+
     # Sansür atlatma varsa (s.i.k.t.i.r, @mk…) çözülmüş metnin skoru da alınır; daha zararlı olan esas
     m = min(olas, key=lambda o: o.get("TEMIZ", 1.0))
     zararli = 1.0 - m.get("TEMIZ", 0.0)
@@ -487,8 +490,8 @@ def _birlestir(raw_text: str, kural: Dict[str, Any], olas: Optional[List[Dict[st
         karar = ("KENDINE_ZARAR", "Kendine Zarar Verme Düşüncesi", "HIGH")
     elif p_zorbalik:
         karar = ("SIBER_ZORBALIK", "Siber Zorbalık, Doxing & Şantaj", "CRITICAL")
-    elif max(p_kufur, p_hakaret, p_nefret) >= 0.5:
-        sinif = max((("KUFUR", p_kufur), ("HAKARET", p_hakaret), ("NEFRET", p_nefret)), key=lambda x: x[1])[0]
+    elif any(p >= SINIF_ESIK[s] for s, p in (("KUFUR", p_kufur), ("HAKARET", p_hakaret), ("NEFRET", p_nefret))):
+        sinif = max(((s, p) for s, p in (("KUFUR", p_kufur), ("HAKARET", p_hakaret), ("NEFRET", p_nefret)) if p >= SINIF_ESIK[s]), key=lambda x: x[1])[0]
         karar = {"KUFUR": ("KUFUR", "Küfür & Müstehcenlik", "HIGH"),
                  "HAKARET": ("HAKARET", "Aşağılama & Hakaret", "MEDIUM"),
                  "NEFRET": ("NEFRET", "Nefret Söylemi & Ayrımcılık", "HIGH")}[sinif]
@@ -497,9 +500,14 @@ def _birlestir(raw_text: str, kural: Dict[str, Any], olas: Optional[List[Dict[st
     else:
         karar = ("TEMIZ", "Temiz & Güvenli İçerik", "SAFE")
 
-    en_yuksek = max(p_tehdit, p_zorbalik, p_cocuk, p_kz, p_kufur, p_hakaret, p_nefret, p_argo * 0.3)
+    # Eşiği geçemeyen model skorları kararı değiştirmez; güvenlik skoruna yarı ağırlıkla yansır
+    etkin_p = lambda s, p: p if p >= SINIF_ESIK[s] else p * 0.5
+    en_yuksek = max(p_tehdit, p_zorbalik, p_cocuk, p_kz, etkin_p("KUFUR", p_kufur), etkin_p("HAKARET", p_hakaret),
+                    etkin_p("NEFRET", p_nefret), p_argo * 0.3)
+    sinirda = {s: round(p, 4) for s, p in (("KUFUR", p_kufur), ("HAKARET", p_hakaret), ("NEFRET", p_nefret))
+               if 0.5 <= p < SINIF_ESIK[s]}
     etkin = {"tehdit": bool(p_tehdit), "siber_zorbalik": bool(p_zorbalik), "cocuk_riski": bool(p_cocuk),
-             "kufur": karar[0] == "KUFUR" or p_kufur >= 0.5, "hakaret": karar[0] == "HAKARET" or p_hakaret >= 0.5,
+             "kufur": karar[0] == "KUFUR" or p_kufur >= 0.5, "hakaret": karar[0] == "HAKARET" or p_hakaret >= SINIF_ESIK["HAKARET"],
              "argo": karar[0] != "TEMIZ"}
     jetonlar = [t if etkin.get(t["label"], True) else {**t, "risk_score": 0.05, "label": "temiz"}
                 for t in kural.get("attention_tokens", [])]
@@ -520,7 +528,72 @@ def _birlestir(raw_text: str, kural: Dict[str, Any], olas: Optional[List[Dict[st
         "flagged_tokens": [t["token"] for t in jetonlar if t["label"] != "temiz"],
         "attention_tokens": jetonlar,
         "destek": DESTEK_BILGISI if p_kz else None,
+        "sinirda": sinirda or None,
+        "esikler": SINIF_ESIK,
         "model": {"kullanildi": True, "surum": "kama-v2.2", "sinir_agi": m},
+    }
+
+
+KARAR_ADI = {"COCUK_RISKI": ("Kritik Çocuk / İstismar Riski", "CRITICAL"), "TEHDIT": ("Şiddet & Tehdit", "CRITICAL"),
+             "KENDINE_ZARAR": ("Kendine Zarar Verme Düşüncesi", "HIGH"), "SIBER_ZORBALIK": ("Siber Zorbalık, Dışlama & Şantaj", "CRITICAL"),
+             "NEFRET": ("Nefret Söylemi & Ayrımcılık", "HIGH"), "KUFUR": ("Küfür & Müstehcenlik", "HIGH"),
+             "HAKARET": ("Aşağılama & Hakaret", "MEDIUM"), "HAFIF_ARGO": ("Hafif Argo / Kaba Dil", "LOW"), "TEMIZ": ("Temiz & Güvenli İçerik", "SAFE")}
+ONCELIK = ["COCUK_RISKI", "TEHDIT", "KENDINE_ZARAR", "SIBER_ZORBALIK", "NEFRET", "KUFUR", "HAKARET"]
+V11_SINIFLAR = ("KUFUR", "HAKARET", "NEFRET", "TEHDIT", "SIBER_ZORBALIK", "KENDINE_ZARAR")
+
+
+def _birlestir_v11(raw_text: str, kural: Dict[str, Any], olas: List[Dict[str, float]], metin: str, kural_kz: bool) -> Dict[str, Any]:
+    """KAMA 1.1: karar sinir ağından gelir (çok etiketli). Bütün metin, cümleler ve çözülmüş metin ayrı ayrı
+    sınıflanır; her sınıfta en yüksek skor esas alınır (masum cümleler arasına gömülen tehdit sulanmasın)."""
+    k = kural["classes"]
+    p = {s: max(o.get(s, 0.0) for o in olas) for s in V11_SINIFLAR}
+    # Kural yardımları: gizlenmiş küfür, kendine zarar güvenlik ağı (kaçırmak, yanlış alarmdan pahalı;
+    # sonuç engelleme değil destek bilgisidir), model kararsız kaldığında tehdit/zorbalık kalıbı doğrulaması.
+    if kural.get("evasion_detected") and k["KUFUR"] > 0:
+        p["KUFUR"] = max(p["KUFUR"], 0.6)
+    if kural_kz:
+        p["KENDINE_ZARAR"] = max(p["KENDINE_ZARAR"], 0.6)
+    # Tehdit kalıbı + birine yöneltilmiş + model metni zaten zararlı buluyorsa (ör. küfürlü tehdit:
+    # "orospu çocuğu seni öldüreceğim" — model küfre odaklanıp tehdidi kaçırabiliyor) tehdit sayılır.
+    hedefli = bool(HEDEF_KALIBI.search(metin))
+    if k["TEHDIT"] > 0 and (p["TEHDIT"] >= 0.3 or (hedefli and max(p.values()) >= 0.5)):
+        p["TEHDIT"] = max(p["TEHDIT"], 0.55)
+    if k["SIBER_ZORBALIK"] > 0 and p["SIBER_ZORBALIK"] >= 0.3:
+        p["SIBER_ZORBALIK"] = max(p["SIBER_ZORBALIK"], 0.55)
+    cocuk_guclu = bool(COCUK_GUCLU.search(metin))
+    cocuk_zayif = len({x.lower() for x in COCUK_ZAYIF.findall(metin)})
+    zararli = max(p.values())
+    p_cocuk = 0.95 if cocuk_guclu else (0.75 if cocuk_zayif >= 2 or (cocuk_zayif and zararli >= 0.5) else 0.0)
+    etiketler = ([("COCUK_RISKI", p_cocuk)] if p_cocuk else []) + [(s, v) for s, v in p.items() if v >= SINIF_ESIK[s]]
+    p_argo = k["HAFIF_ARGO"]
+    if etiketler:
+        ad = {s for s, _ in etiketler}
+        karar = next(s for s in ONCELIK if s in ad)
+    else:
+        karar = "HAFIF_ARGO" if p_argo > 0 else "TEMIZ"
+    en_yuksek = max([v for _, v in etiketler] + [max(p.values()) * 0.5, p_argo * 0.3])
+    sinirda = {s: round(v, 4) for s, v in p.items() if 0.35 <= v < SINIF_ESIK[s]}
+    etkin = {"tehdit": p["TEHDIT"] >= 0.5, "siber_zorbalik": p["SIBER_ZORBALIK"] >= 0.5, "cocuk_riski": bool(p_cocuk),
+             "kufur": p["KUFUR"] >= 0.5, "hakaret": p["HAKARET"] >= 0.5, "argo": karar != "TEMIZ"}
+    jetonlar = [t if etkin.get(t["label"], True) else {**t, "risk_score": 0.05, "label": "temiz"}
+                for t in kural.get("attention_tokens", [])]
+    return {
+        "temiz": karar in ("TEMIZ", "HAFIF_ARGO"),
+        "overall_safety_score": max(0, int(round(100 * (1 - en_yuksek)))),
+        "decision": karar,
+        "decision_tr": KARAR_ADI[karar][0],
+        "risk_level": KARAR_ADI[karar][1],
+        "etiketler": [s for s, _ in sorted(etiketler, key=lambda x: -x[1])],
+        "evasion_detected": kural.get("evasion_detected", False),
+        "decoded_text": kural.get("decoded_text", ""),
+        "classes": {"TEMIZ": round(1 - en_yuksek, 4), "HAFIF_ARGO": round(p_argo, 2),
+                    **{s: round(v, 4) for s, v in p.items()}, "COCUK_RISKI": p_cocuk},
+        "flagged_tokens": [t["token"] for t in jetonlar if t["label"] != "temiz"],
+        "attention_tokens": jetonlar,
+        "destek": DESTEK_BILGISI if p["KENDINE_ZARAR"] >= 0.5 else None,
+        "sinirda": sinirda or None,
+        "esikler": SINIF_ESIK,
+        "model": {"kullanildi": True, "surum": "kama-1.1.1", "sinir_agi": olas[0]},
     }
 
 
@@ -560,7 +633,7 @@ def analyze_many(metinler: List[str]) -> List[Dict[str, Any]]:
     return sonuc
 
 
-MODEL_ZARARLI = ("KUFUR", "HAKARET", "NEFRET")
+MODEL_ZARARLI = ("KUFUR", "HAKARET", "NEFRET", "TEHDIT", "SIBER_ZORBALIK", "KENDINE_ZARAR")
 PAY_KELIME_SINIRI = 40
 
 
@@ -568,10 +641,12 @@ def _cumleler(metin: str) -> List[str]:
     return [c.strip() for c in re.split(r"(?<=[.!?…])\s+|\n+", metin or "") if c.strip()]
 
 
-def _etiket(o: Dict[str, float], esik: float = 0.5) -> Tuple[str, float]:
-    """Olasılıklardan en güçlü zararlı sınıf; hiçbiri eşiği geçmezse TEMIZ."""
-    sinif, p = max(((k, o.get(k, 0.0)) for k in MODEL_ZARARLI), key=lambda x: x[1])
-    return (sinif, p) if p >= esik else ("TEMIZ", 1 - p)
+def _etiket(o: Dict[str, float]) -> Tuple[str, float]:
+    """Kendi eşiğini geçen en güçlü zararlı sınıf; hiçbiri geçmezse TEMIZ."""
+    gecen = [(k, o.get(k, 0.0)) for k in MODEL_ZARARLI if o.get(k, 0.0) >= SINIF_ESIK[k]]
+    if not gecen:
+        return ("TEMIZ", o.get("TEMIZ", 0.0))
+    return max(gecen, key=lambda x: x[1])
 
 
 def _paylari_hesapla(metin: str, r: Dict[str, Any]) -> None:
@@ -622,7 +697,7 @@ def _paylari_hesapla(metin: str, r: Dict[str, Any]) -> None:
             et, p = kural_cumle[ci], 0.9
         elif ks == "KUFUR":
             et, p = "KUFUR", kp
-        elif cs in ("HAKARET", "NEFRET"):
+        elif cs in ("HAKARET", "NEFRET", "TEHDIT", "SIBER_ZORBALIK", "KENDINE_ZARAR"):
             et, p = cs, cp
         elif cs == "KUFUR" and not cumlede_kufur_kelimesi:
             et, p = "KUFUR", cp

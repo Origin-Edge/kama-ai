@@ -1,0 +1,62 @@
+{
+  "model": "KAMA v3",
+  "temel": "dbmdz/bert-base-turkish-128k-uncased",
+  "etiketler": [
+    "K",
+    "H",
+    "N",
+    "T",
+    "Z",
+    "KZ"
+  ],
+  "egitim_adedi": 76979,
+  "gecmis": [
+    {
+      "tur": 1,
+      "kayip": 0.1225,
+      "dogrulama_f1": {
+        "K": 0.9464,
+        "H": 0.7701,
+        "N": 0.8986,
+        "T": 0.9969,
+        "Z": 0.9758,
+        "KZ": 0.9508
+      },
+      "makro": 0.9231
+    },
+    {
+      "tur": 2,
+      "kayip": 0.0362,
+      "dogrulama_f1": {
+        "K": 0.9536,
+        "H": 0.7707,
+        "N": 0.9139,
+        "T": 1.0,
+        "Z": 0.9837,
+        "KZ": 0.9394
+      },
+      "makro": 0.9269
+    },
+    {
+      "tur": 3,
+      "kayip": 0.0155,
+      "dogrulama_f1": {
+        "K": 0.9583,
+        "H": 0.7719,
+        "N": 0.9191,
+        "T": 1.0,
+        "Z": 0.9878,
+        "KZ": 0.9688
+      },
+      "makro": 0.9343
+    }
+  ],
+  "ayarlar": {
+    "tur": 3,
+    "paket": 32,
+    "uzunluk": 128,
+    "oran": 3e-05,
+    "cikti": "model/kama-v3c"
+  },
+  "tarih": "2026-12-03 12:28"
+}

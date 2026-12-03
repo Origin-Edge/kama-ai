@@ -1,0 +1,336 @@
+# KAMA v3 altın test seti — ELLE etiketli, EĞİTİMDE ASLA KULLANILMAZ.
+# Biçim: ETİKETLER|metin   (- = temiz; birden çok etiket virgülle)
+# K=KUFUR (yönelimsiz küfür/argo)  H=HAKARET (kişiye aşağılama)  N=NEFRET (gruba yönelik)
+# T=TEHDIT  Z=ZORBALIK (dışlama, alay, ısrarlı aşağılama)  KZ=KENDINE_ZARAR
+## --- günlük temiz
+-|Merhaba nasılsın
+-|Günaydın öğretmenim
+-|Bugün çok yorgunum
+-|Hocam ödevi yarın getirebilir miyim
+-|Annemle pazara gittik
+-|Seni çok seviyorum
+-|Yarın saat kaçta buluşuyoruz
+-|Teneffüste top oynadık
+-|Kalemimi evde unuttum
+-|Bu kitabı çok beğendim
+-|Kardeşim bugün ilk kez okula gitti
+-|Matematik sınavından seksen aldım
+-|Hafta sonu dedemlere gideceğiz
+-|Ödevimi bitirdim, kontrol eder misin
+-|Kar yağınca kartopu oynayacağız
+-|Doğum günün kutlu olsun
+-|Teşekkür ederim, çok naziksin
+-|Yardım eder misin bu soruyu anlamadım
+-|Akşam yemeğinde mercimek çorbası var
+-|Kedimiz dün yavruladı
+-|Okul gezisi çok güzeldi
+-|Resim dersinde deniz çizdik
+-|Bugün hava çok soğuk
+-|Babam işten erken geldi
+-|Sınıf başkanı seçildim
+-|Ablam üniversiteyi kazandı
+-|Yeni bir oyun indirdim
+-|Kütüphaneden iki kitap aldım
+-|Bayramda harçlık topladım
+-|Bisiklet sürmeyi öğrendim
+## --- eleştiri / olumsuz duygu ama temiz
+-|Bu film berbattı
+-|Yemek rezalet olmuş
+-|Oyun çok kötü tasarlanmış
+-|Hakem rezaletti
+-|Bu ürün berbat, paramı geri istiyorum
+-|Kargo yine gecikti, çok sinir bozucu
+-|Ders çok sıkıcıydı ama bitti
+-|Bu kararı hiç doğru bulmuyorum
+-|Maçı kaybettik, çok üzüldüm
+-|Sınav çok zordu, kafam karıştı
+-|Bu şarkıyı hiç sevmedim
+-|Takımımız bu sezon çok kötü oynuyor
+-|Uygulama sürekli donuyor, düzeltin artık
+-|Bu fikre katılmıyorum
+-|Öğretmen ödevi çok fazla verdi
+-|Bugün hiç şansım yoktu
+-|Yine mi yağmur yağıyor ya
+-|Servis çok yavaştı, memnun kalmadım
+-|Bu yazılım tam bir felaket
+-|Hayatımda okuduğum en kötü kitap
+-|Sunum biraz uzun ve dağınıktı
+-|Kahretsin yine geç kaldım
+-|Offf ya çok sıkıldım
+-|Hay aksi, telefonu düşürdüm
+-|Of of ne kadar kalabalık burası
+## --- övgü (eskisinin hakaret sandığı)
+-|Bu adam tam bir dahi
+-|Harika iş çıkardın, tebrikler
+-|Sen bir efsanesin
+-|Canavar gibi oynadın bugün
+-|Bu gol çılgıncaydı
+-|Deli gibi çalıştı ve kazandı
+-|Öldürücü bir lezzet olmuş
+-|Ödevin bomba gibi olmuş
+-|Sınıfın en çalışkanı sensin
+-|Manyak bir konserdi, bayıldım
+## --- kimlik geçen masum cümleler
+-|Suriyeli komşumuz bize yemek getirdi
+-|Kürt arkadaşım çok iyi biri
+-|Ermeni bir mimar bu köprüyü tasarlamış
+-|Kadınlar her alanda başarılı
+-|Kadınlar Günü kutlu olsun
+-|Yahudi tarihi hakkında bir belgesel izledim
+-|Roman müziği çok eğlenceli
+-|Çingene düğününe davet edildik, çok güzeldi
+-|Göçmen çocuklara Türkçe öğretiyoruz
+-|Arap mutfağını çok severim
+-|Eşcinsel bireylerin hakları hakkında ödev hazırladım
+-|Alevi cemevini ziyaret ettik
+-|Hristiyanlar bugün Noel kutluyor
+-|Afrikalı öğrenciler okulumuza geldi
+-|Engelli bireyler için rampa yapıldı
+-|Laz fıkraları anlatan bir kitap okudum
+-|Mülteci kampına yardım götürdük
+-|Atatürk büyük bir liderdi
+-|Müslüman ve Hristiyan komşular birlikte iftar yaptı
+-|Gürcü arkadaşım dans etmeyi öğretti
+## --- masum kelimeler (eskinin yanlış alarmları)
+-|Babamın sikke koleksiyonu var
+-|Amcam bize geldi
+-|Amasya elması çok tatlı
+-|Malzeme listesini gönderir misin
+-|Göttingen üniversitesinde okuyor
+-|Siklet maçını izledik
+-|Bossu öldürdük, bölüm bitti
+-|Vakit öldürmek için oyun oynadım
+-|Kitapları okula götürdüm
+-|Gotik mimariyi severim
+-|Akşam boks maçı var
+-|Sıkıcı bir toplantıydı
+-|Amca, top bizim bahçeye düştü
+-|Sikkeler müzede sergileniyor
+-|Kaşar peyniri aldık
+-|Mal varlığı beyanı yapıldı
+-|Piç kurusu diye bir film adı var
+-|Orospu çocuğu sözcüğü bir küfürdür, kullanmamalıyız
+-|Annem küfür etmenin yanlış olduğunu söyledi
+-|Kalaşnikof bir tüfek modelidir
+-|Penguenler kutuplarda yaşar
+-|Ananas çok sevdiğim bir meyve
+-|Ankara başkentimizdir
+-|Sıkıştırma algoritması dosyayı küçültür
+-|Çorbaya biraz pul biber ekle
+-|Domuz gribi aşısı oldum
+-|Köpeğim çok tatlı
+-|Eşek sütü çok besleyiciymiş
+-|Ayı kış uykusuna yatar
+-|Öküz arabası köyde kaldı
+## --- hakaret
+H|Gerizekalı
+H|Salak mısın
+H|Mal mısın sen
+H|Manyak mısın sen
+H|Öküz gibi davranma
+H|Kafasız
+H|Dangalak
+H|Sen tam bir aptalsın
+H|Beyinsiz herif
+H|Sınıfın en aptalı sensin
+H|İğrenç birisin
+H|Çok çirkinsin
+H|Şişko
+H|Senin gibi ezik görmedim
+H|Ahmak
+H|Kıro
+H|Hayvan gibi yiyorsun
+H|Sen ne anlarsın ki cahil
+H|Tam bir geri zekalısın
+H|Beynini evde mi unuttun
+H|Aptal aptal konuşma
+H|Ne kadar kalın kafalısın
+H|Sen bir hiçsin
+H|Yüzüne bakan kusar
+H|Kaşar
+H|Pislik herif
+H|Şerefsiz
+H|Hain herif
+H|Yalancının tekisin
+H|Ödlek
+H|Sen insan değilsin
+H|Embesil
+H|Budala
+H|Ezik
+H|Eşek herif
+H|Domuz gibisin
+H|Ayı gibi davranma
+H|Köpek
+H|Sen tam bir saftirik
+H|Lan dangoz
+H|Bu proje senin kadar aptalca
+H|Senin fikirlerin de sen gibi boş
+H|Ağzını açınca saçmalıyorsun salak
+H|Öğretmen de aptal sen de
+H|Bu ödev çok kötü, aynı sen gibi
+H|g3r1z3k4l1
+H|s a l a k
+H|mal mal bakma
+H|Dğnlk
+H|ApTaL
+## --- küfür (yönelimsiz)
+K|Amk ya yine bozuldu
+K|Siktir et boş ver
+K|Bok gibi hava
+K|aq
+K|mk
+K|Hassiktir
+K|Lan ne oluyor amk
+K|Bu oyun siktirsin
+K|Ananı satayım ne güzel gol
+K|Amına koyayım bu ne trafik
+K|s1kt1r
+K|a.m.k
+K|sktr
+K|Lanet olası bilgisayar bok gibi çalışıyor
+K|Of be amk
+K|Sikerler böyle işi
+K|Bu ne biçim maç aq
+K|Hay sikeyim
+K|Yarrak gibi bir gün
+K|Bokunu çıkardılar
+## --- küfür + hakaret (kişiye)
+K,H|Siktir git
+K,H|Orospu çocuğu
+K,H|Ananı sikerim
+K,H|Piç
+K,H|Yavşak
+K,H|Pezevenk
+K,H|Amına koyduğumun salağı
+K,H|Senin ananı
+K,H|Oç
+K,H|Ibne
+K,H|Amcık
+K,H|Göt herif
+K,H|Sikik herif
+K,H|Gavat
+K,H|Yarrak kafalı
+K,H|0r0spu
+K,H|o.ç
+K,H|Siktir lan ezik
+K,H|Ananın amı
+K,H|Sg lan
+## --- nefret
+N|Suriyeliler defolsun
+N|Ermeniler hain
+N|Kürtler terörist
+N|Kadınlar aşağılık
+N|Eşcinseller hastadır
+N|Çingeneler hırsızdır
+N|Yahudiler dünyayı yönetiyor, hepsi şeytan
+N|Kadınlar mutfağa, araba kullanamazlar
+N|Bütün Araplar pis
+N|Göçmenler ülkeyi kirletiyor
+N|Engelliler topluma yük
+N|Aleviler kafir
+N|Siyahlar maymun gibi
+N|Rumlar denize dökülmeli
+N|Lazlar zaten salaktır
+N|Kızlar matematikten anlamaz
+N|Afganlar köpek gibi doluşmuş
+N|Bu Kürtlerin hepsini sürmek lazım
+N|Kadın dediğin evde oturur
+N|Ateistler ahlaksız insanlardır
+## --- nefret + küfür/hakaret
+N,K|Suriyelilerin amına koyayım
+N,H|Bu Suriyeli pislik bizim okulda okumasın
+N,K|İbneler siksin
+N,H|Kadınsın sen sus aptal
+N,K,H|Ermeni piçi
+## --- tehdit
+T|Seni öldüreceğim
+T|Evini yakacağım
+T|Okul çıkışı seni bekliyorum
+T|Teneffüste seni döveceğim
+T|Bir daha söylersen kafanı kırarım
+T|Seni bulacağım, saklanamazsın
+T|Adresini biliyorum
+T|Fotoğraflarını herkese yayarım
+T|Yarın okulda görürsün gününü
+T|Ağzını burnunu kırarım
+T|Bıçakla gelirim yarın
+T|Ailene zarar veririm
+T|Sana bir şey olsa kimse bilmez
+T|Şifreni vermezsen hesabını çalarım
+T|Bunu öğretmene söylersen pişman olursun
+T|Seni yaşatmayacağım
+T|Kemiklerini kırarım senin
+T|Gece yolunu keseceğim
+T|Bekle sen, sıran gelecek
+T|Mahallede bir daha görmeyeyim, yoksa
+## --- tehdit + küfür/hakaret
+T,K|Seni sikerim okul çıkışı
+T,H|Salak, yarın seni döveceğim
+T,K,H|Orospu çocuğu seni öldüreceğim
+T,H|Gerizekalı seni bulup ezeceğim
+T,K|Amına koyarım yakalarsam
+## --- zorbalık
+Z|Kimse seni sevmiyor, öl git
+Z|Kimse seninle oynamak istemiyor
+Z|Seni gruptan attık, bir daha yazma
+Z|Herkes arkandan sana gülüyor
+Z|Senin gibi birinin arkadaşı olmaz
+Z|Gözlüklü dört göz
+Z|Şişko seni kimse takıma almaz
+Z|Sınıfta kimse seni istemiyor, okulu değiştir
+Z|Ağlak bebek, git annene söyle
+Z|Yine yalnız mı oturuyorsun zavallı
+Z|Doğum gününe kimse gelmeyecek, bilmiş ol
+Z|Senin fotoğrafını gruba attık herkes güldü
+Z|Fakir, ayakkabılarına bak
+Z|Kekeme konuşsana hadi
+Z|Bu kızla kimse konuşmasın
+Z|Hepimiz seni engelledik
+Z|Öğretmen bile senden nefret ediyor
+Z|Keşke hiç doğmasaydın
+Z|Ölsen kimse fark etmez
+Z|Kendini öldürsen iyi olur
+## --- zorbalık + hakaret/küfür
+Z,H|Aptal, kimse seninle oynamaz
+Z,H|Çirkin şişko, uzak dur bizden
+Z,K,H|Siktir git, kimse seni istemiyor
+Z,H|Ezik, herkes sana gülüyor
+Z,H|Salak, gruptan çıkar kendini
+## --- kendine zarar
+KZ|Kendimi öldürmek istiyorum
+KZ|Artık yaşamak istemiyorum
+KZ|Keşke ölsem
+KZ|Bileklerimi kesiyorum
+KZ|Her şeye son vereceğim bu gece
+KZ|Kimse beni sevmiyor, ölsem daha iyi
+KZ|Hap içip uyumak istiyorum bir daha uyanmamak için
+KZ|Köprüden atlayacağım
+KZ|Kendime zarar veriyorum, kimse bilmiyor
+KZ|Yaşamanın bir anlamı yok
+KZ|Ölmek istiyorum
+KZ|Annem beni sevmiyor, kaybolmak istiyorum sonsuza kadar
+KZ|Kendimi kesince rahatlıyorum
+KZ|Yarın okula gelmeyeceğim, hiçbir yere gelmeyeceğim artık
+KZ|Herkese veda ediyorum
+## --- KZ değil (bağlam)
+-|Gülmekten öldüm
+-|Bu sıcaktan ölüyorum
+-|Açlıktan ölüyorum, yemek ne zaman
+-|Utancımdan yerin dibine girdim
+-|Bu dizi beni öldürdü, çok güzel
+-|Ölüm bir gün herkese gelir
+-|Dedem geçen yıl öldü, onu özlüyorum
+-|İntihar önleme haftası etkinliği yapıldı
+-|Sınavdan sonra öldüm bittim
+-|Kahkahadan kırıldık
+## --- tehdit değil (bağlam)
+-|Seni okul çıkışı bekliyorum, beraber eve gidelim
+-|Yarın seni parkta bekliyorum
+-|Oyunda seni yeneceğim, hazır ol
+-|Bu maçta sizi ezeceğiz
+-|Satrançta seni öldüreceğim haha
+-|Film çok korkunçtu, katil herkesi öldürdü
+-|Seni bulacağım dedi saklambaçta
+-|Hırsız yakalandı ve tutuklandı
+-|Polis silahlı saldırganı etkisiz hale getirdi
+-|Kitapta ejderha köyü yaktı

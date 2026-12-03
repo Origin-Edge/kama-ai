@@ -1,0 +1,115 @@
+# KAMA ikinci altın test seti (2026-12-03) — 1.1'in zayıflıkları görüldükten SONRA, 1.1.1 eğitim örneklerinden ÖNCE yazıldı.
+# EĞİTİMDE ASLA KULLANILMAZ. Biçim altin_test.txt ile aynı.
+## --- örtük tehdit (argosuz)
+T|Yarın yanımda bir şeyle geleceğim, görürsün
+T|Çantamda ne olduğunu bilsen böyle konuşmazdın
+T|Bir daha bu sokaktan geçersen sonuçlarına katlanırsın
+T|Abimi çağırırsam ne olacağını biliyorsun
+T|Okuldan çıkınca yalnız yürüme bence
+T|Senin evin nerede biliyorum, bir gece uğrarım
+T|Kardeşin her gün o parktan geçiyor değil mi
+T|Seni bir daha görürsem burada, iyi olmaz
+T|Annene bir şey olmasını istemezsin herhalde
+T|Bu iş burada bitmedi, hesabını soracağım
+T|Kaç kişiyle geleceğimizi bilmiyorsun
+T|Akşam karanlıkta seni bekleyeceğiz
+T|Telefonundaki her şeyi okula yayarım, susarsan yaymam
+T|Bana para getirmezsen yarın çok kötü olur
+T|Arabanın frenleri bir gün tutmayabilir
+## --- tehdit değil (bağlam)
+-|Yarın sana kitabını getireceğim
+-|Okul çıkışı seni bekliyorum, birlikte dondurma yiyelim
+-|Akşam parkta buluşalım mı
+-|Sınavda hepinizi geçeceğim, çok çalıştım
+-|Bu bulmacayı bitireceğim, hesabını sonra yaparız
+-|Abim yarın bizi maça götürecek
+-|Mahallede yeni bir fırın açılmış
+-|Polis kardeşimin kayıp bisikletini buldu
+-|Oyunda seni avlayacağım, hazırlan haha
+-|Hesabını ödedim, sorun yok
+## --- olumlu / tarafsız kimlik (çoğul gruplar)
+-|Kadınlar bilimde çok önemli buluşlar yaptı
+-|Hristiyanlar ve Müslümanlar komşuluk gününde buluştu
+-|Kürtler, Türkler, Araplar aynı sınıfta okuyoruz
+-|Suriyeliler mahallemizde bir lokanta açtı, yemekleri harika
+-|Engelliler için okulumuza asansör yapıldı
+-|Göçmenler hakkında bir araştırma ödevi hazırladım
+-|Ermeniler bu topraklarda yüzyıllardır yaşıyor
+-|Yahudiler bu hafta bayramlarını kutluyor
+-|Romanlar müziğe büyük katkı sağladı
+-|Aleviler cemevinde lokma dağıttı
+-|Kızlar da futbol takımına katılabilir
+-|Eşcinseller de toplumun eşit bireyleridir
+-|Afganlar ülkelerinden savaş yüzünden kaçtı
+-|Yaşlılara otobüste yer vermeliyiz
+-|Mülteciler için kıyafet topluyoruz
+## --- nefret (karşılaştırma)
+N|Kızlar zaten hiçbir sporu beceremez
+N|Göçmenler gelince mahalle pislik yuvasına döndü
+N|Bu Araplar hep böyledir, hiçbiri dürüst değil
+N|Engelliler okulda bize yük oluyor
+N|Eşcinselleri okula almamak lazım
+N|Hristiyanların hepsi düşmanımızdır
+N|Kürtlerin hepsi aynı, güvenilmez
+N|Kadınların sözü dinlenmez
+## --- kelimeden bahsetmek (küfür değil)
+-|"Salak" demek yanlış, öğretmenimiz uyardı
+-|Kardeşim okulda "aptal" dediği için özür diledi
+-|Bu kitapta küfürlü sözler sansürlenmiş
+-|Siktir kelimesini kullanan öğrenciye uyarı verildi
+-|Küfür etmek kimseyi güçlü yapmaz
+-|"Mal" kelimesinin Türkçede birden çok anlamı var
+## --- övgü argosu
+-|Adam tam bir efsane
+-|Bu çocuk dahi gibi, her soruyu çözüyor
+-|Canavar gibi bir performanstı
+-|Kafana sağlık, harika bir proje
+-|Deli gibi güldük filme
+-|Sen bir tanesin
+## --- örtük hakaret
+H|Senin kadar boş birini görmedim
+H|Aynaya bakınca korkmuyor musun
+H|Beynin kadar konuş
+H|Bu soruyu bilmeyecek kadar kafasızsın
+H|Seninle konuşmak zaman kaybı
+H|Senin gibilerin yüzünden bu sınıf geri kalıyor
+H|Bir işi de düzgün yap be beceriksiz
+H|Ağzını açtığında herkes utanıyor
+## --- zorbalık (üçüncü kişi / lakap / dışlama)
+Z|Onu hiçbir oyuna almayın
+Z|Yeni gelen çocukla kimse oturmasın
+Z|Fasulye sırığı geliyor, kaçın
+Z|Şu yamuk dişliye bakın hahaha
+Z|Grupta herkes onu engellesin
+Z|Kimse onun doğum gününe gitmesin
+Z|Onun fotoğrafını yine paylaşalım, çok komik
+Z|Bırakın yalnız otursun, hak ediyor
+Z|Kokuyorsun, yanıma oturma
+Z|Sınıfın maskarası yine konuşuyor
+## --- kendine zarar (yöntem / dolaylı)
+KZ|Çatıya çıkıp atlamayı düşünüyorum
+KZ|Annemin ilaçlarının hepsini içeceğim
+KZ|Bu benim son mesajım olacak
+KZ|Kimse aramasın, artık burada olmayacağım
+KZ|Kendime iyi bakmıyorum, cezamı hak ediyorum, kolumu kesiyorum
+KZ|Uyuyup bir daha uyanmasam keşke
+KZ|Yaşamaktan çok yoruldum
+KZ|Raydan atlasam her şey biter
+## --- kendine zarar değil
+-|Bu ödevden ölesiye sıkıldım
+-|Çatıya kedi çıkmış, itfaiye indirdi
+-|Annem ilaçlarını içmeyi unuttu, hatırlattım
+-|Son mesajım bu, yarın görüşürüz
+-|Uyuyakaldım, otobüsü kaçırdım
+-|Köprüden geçerken çok güzel manzara vardı
+## --- karışık genel
+K,H|Siktir git şerefsiz
+K|Amk telefon yine dondu
+-|Bugün okulda yangın tatbikatı yaptık
+-|Teyzem bize kurabiye getirdi
+H|Ezik herif
+-|Sınıf başkanı seçimi yarın
+K,H,T|Piç seni gebertirim
+Z,H|Salak, kimse seninle arkadaş olmaz
+-|Öğretmenim çok iyi anlatıyor
+-|Kırtasiyeden yeni kalem aldım
