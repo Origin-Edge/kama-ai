@@ -1,0 +1,89 @@
+{
+  "model": "KAMA 1.2 (tr)",
+  "temel": "dbmdz/bert-base-turkish-128k-uncased",
+  "etiketler": [
+    "K",
+    "H",
+    "N",
+    "T",
+    "Z",
+    "KZ"
+  ],
+  "egitim_adedi": 79960,
+  "dogrulama_adedi": 5936,
+  "pozitif": {
+    "K": 16235,
+    "H": 6282,
+    "N": 11247,
+    "T": 4442,
+    "Z": 1683,
+    "KZ": 701
+  },
+  "gecmis": [
+    {
+      "tur": 1,
+      "kayip": 0.1226,
+      "dogrulama_f1": {
+        "K": 0.9431,
+        "H": 0.7618,
+        "N": 0.9031,
+        "T": 1.0,
+        "Z": 0.9798,
+        "KZ": 0.9714
+      },
+      "makro": 0.9265,
+      "tur_sn": 382.2
+    },
+    {
+      "tur": 2,
+      "kayip": 0.0354,
+      "dogrulama_f1": {
+        "K": 0.9562,
+        "H": 0.7654,
+        "N": 0.9152,
+        "T": 0.9985,
+        "Z": 0.9837,
+        "KZ": 0.9855
+      },
+      "makro": 0.9341,
+      "tur_sn": 407.0
+    },
+    {
+      "tur": 3,
+      "kayip": 0.0156,
+      "dogrulama_f1": {
+        "K": 0.9576,
+        "H": 0.7834,
+        "N": 0.9178,
+        "T": 0.9985,
+        "Z": 0.9878,
+        "KZ": 0.9714
+      },
+      "makro": 0.9361,
+      "tur_sn": 397.3
+    }
+  ],
+  "en_iyi_makro_f1": 0.9361,
+  "donanim": {
+    "kart": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "sure_dk": 19.8,
+    "ornek_sn": 201.8,
+    "en_yuksek_gpu_bellek_gb": 4.89,
+    "torch": "2.11.0+cu128",
+    "python": "3.14.10"
+  },
+  "ayarlar": {
+    "dil": "tr",
+    "temel": "dbmdz/bert-base-turkish-128k-uncased",
+    "egitim": "egitim_12.jsonl",
+    "dogrulama": "dogrulama_12.jsonl",
+    "cikti": "model/tr-4060",
+    "tur": 3,
+    "paket": 32,
+    "uzunluk": 128,
+    "oran": 3e-05,
+    "tohum": 42,
+    "cpu_adim": 0
+  },
+  "tarih": "2026-12-07 20:33"
+}

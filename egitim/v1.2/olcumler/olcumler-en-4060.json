@@ -1,0 +1,89 @@
+{
+  "model": "KAMA 1.2 (en)",
+  "temel": "distilbert/distilroberta-base",
+  "etiketler": [
+    "K",
+    "H",
+    "N",
+    "T",
+    "Z",
+    "KZ"
+  ],
+  "egitim_adedi": 83923,
+  "dogrulama_adedi": 4416,
+  "pozitif": {
+    "K": 6494,
+    "H": 24334,
+    "N": 5484,
+    "T": 3933,
+    "Z": 2947,
+    "KZ": 2483
+  },
+  "gecmis": [
+    {
+      "tur": 1,
+      "kayip": 0.126,
+      "dogrulama_f1": {
+        "K": 0.8734,
+        "H": 0.8967,
+        "N": 0.7656,
+        "T": 0.8691,
+        "Z": 1.0,
+        "KZ": 1.0
+      },
+      "makro": 0.9008,
+      "tur_sn": 276.4
+    },
+    {
+      "tur": 2,
+      "kayip": 0.052,
+      "dogrulama_f1": {
+        "K": 0.8755,
+        "H": 0.9075,
+        "N": 0.7943,
+        "T": 0.875,
+        "Z": 1.0,
+        "KZ": 1.0
+      },
+      "makro": 0.9087,
+      "tur_sn": 277.3
+    },
+    {
+      "tur": 3,
+      "kayip": 0.0372,
+      "dogrulama_f1": {
+        "K": 0.8871,
+        "H": 0.9066,
+        "N": 0.8039,
+        "T": 0.8883,
+        "Z": 1.0,
+        "KZ": 1.0
+      },
+      "makro": 0.9143,
+      "tur_sn": 277.2
+    }
+  ],
+  "en_iyi_makro_f1": 0.9143,
+  "donanim": {
+    "kart": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "sure_dk": 13.9,
+    "ornek_sn": 302.7,
+    "en_yuksek_gpu_bellek_gb": 2.35,
+    "torch": "2.11.0+cu128",
+    "python": "3.14.10"
+  },
+  "ayarlar": {
+    "dil": "en",
+    "temel": "distilbert/distilroberta-base",
+    "egitim": "egitim_en.jsonl",
+    "dogrulama": "dogrulama_en.jsonl",
+    "cikti": "model/en-4060",
+    "tur": 3,
+    "paket": 32,
+    "uzunluk": 128,
+    "oran": 3e-05,
+    "tohum": 42,
+    "cpu_adim": 0
+  },
+  "tarih": "2026-12-07 20:47"
+}

@@ -1,0 +1,89 @@
+{
+  "model": "KAMA 1.2 (en)",
+  "temel": "distilbert/distilroberta-base",
+  "etiketler": [
+    "K",
+    "H",
+    "N",
+    "T",
+    "Z",
+    "KZ"
+  ],
+  "egitim_adedi": 83923,
+  "dogrulama_adedi": 4416,
+  "pozitif": {
+    "K": 6494,
+    "H": 24334,
+    "N": 5484,
+    "T": 3933,
+    "Z": 2947,
+    "KZ": 2483
+  },
+  "gecmis": [
+    {
+      "tur": 1,
+      "kayip": 0.1259,
+      "dogrulama_f1": {
+        "K": 0.872,
+        "H": 0.8992,
+        "N": 0.769,
+        "T": 0.8763,
+        "Z": 1.0,
+        "KZ": 1.0
+      },
+      "makro": 0.9028,
+      "tur_sn": 260.2
+    },
+    {
+      "tur": 2,
+      "kayip": 0.0518,
+      "dogrulama_f1": {
+        "K": 0.8742,
+        "H": 0.9051,
+        "N": 0.7943,
+        "T": 0.8818,
+        "Z": 1.0,
+        "KZ": 1.0
+      },
+      "makro": 0.9092,
+      "tur_sn": 260.7
+    },
+    {
+      "tur": 3,
+      "kayip": 0.0374,
+      "dogrulama_f1": {
+        "K": 0.8815,
+        "H": 0.9081,
+        "N": 0.8014,
+        "T": 0.8989,
+        "Z": 1.0,
+        "KZ": 1.0
+      },
+      "makro": 0.915,
+      "tur_sn": 260.5
+    }
+  ],
+  "en_iyi_makro_f1": 0.915,
+  "donanim": {
+    "kart": "NVIDIA GeForce RTX 3060",
+    "sure_dk": 13.1,
+    "ornek_sn": 321.3,
+    "en_yuksek_gpu_bellek_gb": 2.34,
+    "torch": "2.11.0+cu128",
+    "python": "3.12.3"
+  },
+  "ayarlar": {
+    "dil": "en",
+    "temel": "distilbert/distilroberta-base",
+    "egitim": "egitim_en.jsonl",
+    "dogrulama": "dogrulama_en.jsonl",
+    "cikti": "model/en-3060",
+    "tur": 3,
+    "paket": 32,
+    "uzunluk": 128,
+    "oran": 3e-05,
+    "tohum": 42,
+    "cpu_adim": 0
+  },
+  "tarih": "2026-12-07 17:43"
+}

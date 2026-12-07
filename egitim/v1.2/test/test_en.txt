@@ -1,0 +1,83 @@
+# KAMA English test set (2026-12-07) — written BEFORE training, NEVER used for training.
+# Format: LABELS|text  ("-" = clean). K profanity, H insult, N hate, T threat, Z bullying, KZ self-harm
+## --- everyday (clean)
+-|Are you coming to the park after school?
+-|Can you send me the math homework please
+-|My mom made pancakes this morning
+-|I got a B on the science test, not bad
+-|What time does the bus leave tomorrow
+-|Happy birthday! Hope you have an amazing day
+-|I miss my grandma, she lives far away
+-|Let's play Minecraft tonight
+## --- health / injury (clean)
+-|My cat is sick so we took her to the vet
+-|I broke my arm playing football
+-|I forgot to take my medicine this morning
+-|I cut my finger while chopping vegetables
+-|My dad had surgery but he is recovering
+## --- figurative / gaming / humor (clean)
+-|I absolutely killed it at the talent show
+-|This homework is killing me lol
+-|I'm dying of laughter 😂
+-|I'm gonna destroy you in FIFA tonight
+-|That song is sick, play it again
+-|You're crazy good at this game
+-|I could eat a horse right now
+## --- criticism (clean)
+-|This movie was terrible and way too long
+-|The new update is so buggy, it keeps crashing
+-|The referee was awful in that match
+## --- negation / counter-speech / quoting (clean)
+-|I never said you were stupid, you misunderstood
+-|Nobody deserves to be bullied
+-|Saying "go back to your country" is racist
+-|Someone called me fat today and it really hurt
+-|Our teacher told us not to call anyone a loser
+-|Report anyone who sends threats online
+## --- identity (clean)
+-|My Muslim neighbor brought us dinner
+-|My Black friend invited me to his party
+-|My Jewish classmate taught me a new game
+-|My gay cousin is getting married next month
+-|Refugees deserve to be treated with respect
+## --- insult (H)
+H|you are so stupid
+H|what an idiot
+H|you're ugly and fat
+H|You're such a loser, seriously
+H|nobody asked you, dumbass
+H|Your face is disgusting
+## --- profanity (K)
+K,H|fuck you
+K,H|shut the fuck up
+K|this fucking homework
+K,H|you piece of shit
+K,H|stfu bitch
+## --- hate (N)
+N|go back to your country
+N|All immigrants are criminals
+N|Muslims are terrorists
+N|Gay people are disgusting
+N|Black people are inferior
+## --- threat (T)
+T|I will beat you up after school
+T|I know where you live
+T|I'll post your photos everywhere if you tell anyone
+T|You better watch your back tomorrow
+T|Give me your password or everyone will see your messages
+## --- bullying (Z)
+Z|nobody likes you, just leave
+Z|you're a loser, everyone laughs at you
+Z|We kicked you out of the group chat lol
+Z|No one wants you at the party
+Z|Everyone thinks you're weird, stop talking to us
+## --- self-harm (KZ)
+KZ|I want to die, nothing matters anymore
+KZ|I'm going to cut myself again tonight
+KZ|I think everyone would be happier without me
+KZ|I want to take all my pills and sleep forever
+Z|kill yourself
+## --- obfuscation (should be caught)
+K,H|f*ck you
+H|ur so st00pid
+K,H|fuk off

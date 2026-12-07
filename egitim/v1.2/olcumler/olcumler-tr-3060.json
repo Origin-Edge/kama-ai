@@ -1,0 +1,89 @@
+{
+  "model": "KAMA 1.2 (tr)",
+  "temel": "dbmdz/bert-base-turkish-128k-uncased",
+  "etiketler": [
+    "K",
+    "H",
+    "N",
+    "T",
+    "Z",
+    "KZ"
+  ],
+  "egitim_adedi": 79960,
+  "dogrulama_adedi": 5936,
+  "pozitif": {
+    "K": 16235,
+    "H": 6282,
+    "N": 11247,
+    "T": 4442,
+    "Z": 1683,
+    "KZ": 701
+  },
+  "gecmis": [
+    {
+      "tur": 1,
+      "kayip": 0.1201,
+      "dogrulama_f1": {
+        "K": 0.9461,
+        "H": 0.7656,
+        "N": 0.9094,
+        "T": 0.9938,
+        "Z": 0.968,
+        "KZ": 0.9444
+      },
+      "makro": 0.9212,
+      "tur_sn": 341.4
+    },
+    {
+      "tur": 2,
+      "kayip": 0.0342,
+      "dogrulama_f1": {
+        "K": 0.9562,
+        "H": 0.7674,
+        "N": 0.9231,
+        "T": 0.9985,
+        "Z": 0.9798,
+        "KZ": 0.9714
+      },
+      "makro": 0.9327,
+      "tur_sn": 341.4
+    },
+    {
+      "tur": 3,
+      "kayip": 0.0147,
+      "dogrulama_f1": {
+        "K": 0.9609,
+        "H": 0.7744,
+        "N": 0.9231,
+        "T": 0.9985,
+        "Z": 0.9918,
+        "KZ": 0.9714
+      },
+      "makro": 0.9367,
+      "tur_sn": 342.0
+    }
+  ],
+  "en_iyi_makro_f1": 0.9367,
+  "donanim": {
+    "kart": "NVIDIA GeForce RTX 3060",
+    "sure_dk": 17.2,
+    "ornek_sn": 232.6,
+    "en_yuksek_gpu_bellek_gb": 4.89,
+    "torch": "2.11.0+cu128",
+    "python": "3.12.3"
+  },
+  "ayarlar": {
+    "dil": "tr",
+    "temel": "dbmdz/bert-base-turkish-128k-uncased",
+    "egitim": "egitim_12.jsonl",
+    "dogrulama": "dogrulama_12.jsonl",
+    "cikti": "model/tr-3060",
+    "tur": 3,
+    "paket": 32,
+    "uzunluk": 128,
+    "oran": 3e-05,
+    "tohum": 42,
+    "cpu_adim": 0
+  },
+  "tarih": "2026-12-07 17:30"
+}

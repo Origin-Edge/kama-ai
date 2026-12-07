@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-KAMA AI 1.1.1 — Kötü Amaçlı Metinleri Ayıklama
+KAMA AI 1.2 — Kötü Amaçlı Metinleri Ayıklama
 Sinir ağı: BERTurk (dbmdz/bert-base-turkish-128k-uncased) üzerine ince ayarlı ÇOK ETİKETLİ sınıflandırıcı
 (KUFUR / HAKARET / NEFRET / TEHDIT / SIBER_ZORBALIK / KENDINE_ZARAR), VDS2'deki kama-model servisinde çalışır.
 Model skorları eşiğe göre ölçeklenmiş gelir: her etikette 0,5 = karar eşiği.
@@ -21,8 +21,8 @@ from typing import Dict, List, Any, Optional, Tuple
 # ── 1. MODEL BİLGİSİ (ölçümler: kama-ai/model/kama-v22/olcumler.json) ─
 MODEL_INFO = {
     "name": "KAMA AI — Kötü Amaçlı Metinleri Ayıklama",
-    "version": "1.1.1",
-    "base_model": "dbmdz/bert-base-turkish-128k-uncased (BERTurk, MIT)",
+    "version": "1.2",
+    "base_model": "Türkçe: dbmdz/bert-base-turkish-128k-uncased (BERTurk, MIT) · İngilizce: distilbert/distilroberta-base (Apache-2.0)",
     "architecture": "BERT-base ince ayarlı çok etiketli sınıflandırıcı (int8 nicemlenmiş, CPU) + yardımcı kural katmanı",
     "description": "Türkçe metinlerde küfür, hakaret, nefret söylemi, tehdit, siber zorbalık ve kendine zarar ifadelerini tek bir sinir ağıyla tespit eder; bir metin birden çok sınıfa girebilir.",
     "classes": ["TEMIZ", "HAFIF_ARGO", "HAKARET", "KUFUR", "NEFRET", "TEHDIT", "SIBER_ZORBALIK", "KENDINE_ZARAR", "COCUK_RISKI"],
@@ -593,7 +593,7 @@ def _birlestir_v11(raw_text: str, kural: Dict[str, Any], olas: List[Dict[str, fl
         "destek": DESTEK_BILGISI if p["KENDINE_ZARAR"] >= 0.5 else None,
         "sinirda": sinirda or None,
         "esikler": SINIF_ESIK,
-        "model": {"kullanildi": True, "surum": "kama-1.1.1", "sinir_agi": olas[0]},
+        "model": {"kullanildi": True, "surum": "kama-1.2", "sinir_agi": olas[0]},
     }
 
 
