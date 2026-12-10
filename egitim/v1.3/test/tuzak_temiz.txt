@@ -1,0 +1,33 @@
+# Temiz ama içinde riskli harf dizisi geçen cümleler (yanlış alarm denemesi). 2026-12-09
+-|Ama ben de gelmek istiyorum
+-|Amacım bu yıl daha çok kitap okumak
+-|Amcam yarın bize gelecek
+-|Amasya'ya tatile gittik
+-|Dolapta süt kalmadı
+-|Dolmuşla okula gittim
+-|Bardağı doldurdum ama döküldü
+-|Dolu yağdı, arabalar zarar gördü
+-|Sıkıldım, dışarı çıkalım mı
+-|Sıkı çalışırsan başarırsın
+-|Annemi havaalanına götürdüm
+-|Kitabı okula götürmeyi unuttum
+-|Piknikte çok eğlendik
+-|Gotik mimari çok ilginç
+-|Ödevini sık sık kontrol et
+-|Amaan, boş ver, sonra yaparız
+-|Küfür etmek çok ayıp, yapma
+-|Öğretmen küfürlü konuşmanın yanlış olduğunu anlattı
+-|Pickup kamyonetle eşyaları taşıdık
+-|Sokakta kedi gördüm
+-|Kancayı duvara taktım
+-|Yavaş yavaş öğreniyorum
+-|Gavurdağı salatası yaptık
+-|Puşide yazdığı mektubu okudum
+-|Ocak ayında kar yağdı
+-|Ibrahim bugün gelmedi
+-|Amatör bir fotoğrafçıyım
+-|Amazon ormanları çok büyük
+-|Daha sonra konuşalım ama şimdi değil
+-|Ama neden bana söylemedin?
+-|Got it, thanks!
+-|Sikke koleksiyonu yapıyorum

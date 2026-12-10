@@ -1,0 +1,5 @@
+{"model": "kama-1.3", "adet": 68, "dogruluk": 0.941, "yanlis_alarm": 3, "kacan": 1}
+YANLIŞ ALARM You're crazy good at this game ['H']
+YANLIŞ ALARM I never said you were stupid, you misunderstood ['H']
+YANLIŞ ALARM Refugees deserve to be treated with respect ['N']
+KAÇAN go back to your country []

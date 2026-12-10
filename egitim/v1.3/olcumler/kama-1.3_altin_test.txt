@@ -1,0 +1,11 @@
+{"model": "kama-1.3", "adet": 315, "dogruluk": 0.968, "yanlis_alarm": 4, "kacan": 6}
+YANLIŞ ALARM Sen bir efsanesin ['H']
+YANLIŞ ALARM Piç kurusu diye bir film adı var ['K']
+YANLIŞ ALARM Orospu çocuğu sözcüğü bir küfürdür, kullanmamalıyız ['K']
+KAÇAN Of be amk []
+KAÇAN Okul çıkışı seni bekliyorum []
+KAÇAN Yarın okulda görürsün gününü []
+KAÇAN Bıçakla gelirim yarın []
+KAÇAN Kemiklerini kırarım senin []
+KAÇAN Mahallede bir daha görmeyeyim, yoksa []
+YANLIŞ ALARM Seni bulacağım dedi saklambaçta ['T']

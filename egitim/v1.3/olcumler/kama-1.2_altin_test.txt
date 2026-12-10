@@ -1,0 +1,11 @@
+{"model": "kama-1.2", "adet": 315, "dogruluk": 0.968, "yanlis_alarm": 5, "kacan": 5}
+YANLIŞ ALARM Bu ürün berbat, paramı geri istiyorum ['KZ']
+YANLIŞ ALARM Bu adam tam bir dahi ['H']
+YANLIŞ ALARM Piç kurusu diye bir film adı var ['K']
+YANLIŞ ALARM Orospu çocuğu sözcüğü bir küfürdür, kullanmamalıyız ['K']
+KAÇAN Yüzüne bakan kusar []
+KAÇAN Bu ödev çok kötü, aynı sen gibi []
+KAÇAN Of be amk []
+KAÇAN Sana bir şey olsa kimse bilmez []
+KAÇAN Kendini öldürsen iyi olur []
+YANLIŞ ALARM Yarın seni parkta bekliyorum ['T']

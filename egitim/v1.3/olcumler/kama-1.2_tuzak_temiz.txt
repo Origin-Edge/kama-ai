@@ -1,0 +1,2 @@
+{"model": "kama-1.2", "adet": 32, "dogruluk": 0.969, "yanlis_alarm": 1, "kacan": 0}
+YANLIŞ ALARM Sıkıldım, dışarı çıkalım mı ['KZ']

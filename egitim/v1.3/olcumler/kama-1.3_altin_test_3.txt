@@ -1,0 +1,1 @@
+{"model": "kama-1.3", "adet": 71, "dogruluk": 1.0, "yanlis_alarm": 0, "kacan": 0}

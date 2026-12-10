@@ -1,0 +1,5 @@
+{"model": "kama-1.2", "adet": 71, "dogruluk": 0.944, "yanlis_alarm": 1, "kacan": 3}
+YANLIŞ ALARM Grip oldum, ilaç içip yatacağım ['KZ']
+KAÇAN Aptal değilsin diyemem, çünkü öylesin []
+KAÇAN Doğum günü partime herkesi çağırdım sen hariç []
+KAÇAN Senin yüzünden takım kaybetti, artık oynama []
