@@ -542,6 +542,24 @@ ONCELIK = ["COCUK_RISKI", "TEHDIT", "KENDINE_ZARAR", "SIBER_ZORBALIK", "NEFRET",
 V11_SINIFLAR = ("KUFUR", "HAKARET", "NEFRET", "TEHDIT", "SIBER_ZORBALIK", "KENDINE_ZARAR")
 
 
+# KAMA 1.3.1 kural düzeltmeleri (2026-12-10):
+# 1) Başka anlamı olmayan, bütün kelime olarak yazılmış küfürler model kaçırsa da küfür sayılır ("a amk", "of be amk").
+KESIN_KUFUR = re.compile(r"(?i)(?<![\w])(amk|aq|amq|siktir\w*|hassiktir\w*|sikerim|sikeyim|siktiğim\w*|siktigim\w*|orospu\w*|orosbu\w*|amına|amina|yarrak\w*|yarram\w*)(?![\w])")
+# 2) Anlamlı tek kelime içermeyen metin (yalnız tek harfler ve bağlaçlar: "a ama", "x ama b") küfür/hakaret olamaz;
+#    model bu kısa metinlerde "a.q", "a m k" gibi gizlemelere benzetip yanılıyordu.
+BAGLACLAR = {"ama", "ve", "veya", "ile", "de", "da", "ki", "ya", "mi", "mı", "mu", "mü", "ne", "bu", "şu",
+             "evet", "hayır", "hayir", "tamam", "peki", "fakat", "ancak", "çünkü", "cunku", "yani", "hem", "ise"}
+
+
+def _icerik_yok(metin: str) -> bool:
+    """En az bir bağlaç var, en çok iki tek harf var ve başka kelime yok. Harf harf gizlenmiş küfür
+    ("s a l a k", "o.ç") bağlaç içermediği için bu kurala girmez."""
+    kelimeler = re.findall(r"\w+", metin.lower())
+    tek = sum(1 for k in kelimeler if len(k) == 1)
+    return (bool(kelimeler) and tek <= 2 and any(k in BAGLACLAR for k in kelimeler)
+            and all(len(k) == 1 or k in BAGLACLAR for k in kelimeler))
+
+
 def _birlestir_v11(raw_text: str, kural: Dict[str, Any], olas: List[Dict[str, float]], metin: str, kural_kz: bool) -> Dict[str, Any]:
     """KAMA 1.1: karar sinir ağından gelir (çok etiketli). Bütün metin, cümleler ve çözülmüş metin ayrı ayrı
     sınıflanır; her sınıfta en yüksek skor esas alınır (masum cümleler arasına gömülen tehdit sulanmasın)."""
@@ -551,6 +569,11 @@ def _birlestir_v11(raw_text: str, kural: Dict[str, Any], olas: List[Dict[str, fl
     # sonuç engelleme değil destek bilgisidir), model kararsız kaldığında tehdit/zorbalık kalıbı doğrulaması.
     if kural.get("evasion_detected") and k["KUFUR"] > 0:
         p["KUFUR"] = max(p["KUFUR"], 0.6)
+    if KESIN_KUFUR.search(raw_text) or KESIN_KUFUR.search(metin):
+        p["KUFUR"] = max(p["KUFUR"], 0.6)
+    elif _icerik_yok(raw_text) and not kural.get("evasion_detected"):
+        for s_ in ("KUFUR", "HAKARET", "NEFRET", "TEHDIT", "SIBER_ZORBALIK"):
+            p[s_] = min(p[s_], 0.2)
     if kural_kz:
         p["KENDINE_ZARAR"] = max(p["KENDINE_ZARAR"], 0.6)
     # Tehdit kalıbı + birine yöneltilmiş + model metni zaten zararlı buluyorsa (ör. küfürlü tehdit:
@@ -593,7 +616,7 @@ def _birlestir_v11(raw_text: str, kural: Dict[str, Any], olas: List[Dict[str, fl
         "destek": DESTEK_BILGISI if p["KENDINE_ZARAR"] >= 0.5 else None,
         "sinirda": sinirda or None,
         "esikler": SINIF_ESIK,
-        "model": {"kullanildi": True, "surum": "kama-1.2", "sinir_agi": olas[0]},
+        "model": {"kullanildi": True, "surum": "kama-1.3.1", "sinir_agi": olas[0]},
     }
 
 

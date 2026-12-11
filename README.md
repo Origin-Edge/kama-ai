@@ -2,6 +2,8 @@
 
 Türkçe ve İngilizce metinlerde küfür, hakaret, nefret söylemi, tehdit, siber zorbalık ve kendine zarar ifadelerini tespit eden içerik denetim sistemi. Origin Edge tarafından geliştirilir; [ai.oedge.xyz](https://ai.oedge.xyz) üzerinden API olarak çalışır ve aLfabe Mail (çocuklar için e-posta) ile EdgeMail'de kullanılır.
 
+> **Sürüm 1.3.1** (11 Aralık 2026). Yalnız kural katmanı: anlamlı kelime içermeyen kısa metinler ("a ama", "x ama b") artık küfür/hakaret sayılmıyor (model bunları "a.q", "a m k" gizlemelerine benzetiyordu); "amk", "aq", "siktir" gibi başka anlamı olmayan küfürler model kaçırsa da yakalanıyor ("a amk", "Of be amk"). Aynı test kümelerinde geriye gidiş yok (520 cümle %97,1 → %97,3).
+>
 > **Sürüm 1.3** (10 Aralık 2026). Türkçe model, örtük tehdit, dolaylı hakaret, zorbalık ve dolaylı kendine zarar örnekleri ile bunların temiz eşlerinden ("Küfür ama ben söylemedim" gibi) oluşan 1.555 yeni örnekle yeniden eğitildi. 1.2'nin eğitim verisine sızmış 22 test cümlesi bulunup çıkarıldı. İngilizce model 1.2 ile aynıdır. Ağırlıklar: [originedge/kama-1.3](https://huggingface.co/originedge/kama-1.3).
 >
 > **Sürüm 1.2.** İkinci dil: distilroberta-base üzerine ayrı bir **İngilizce** model; her metnin dili otomatik kestirilir.
