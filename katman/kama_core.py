@@ -21,12 +21,12 @@ from typing import Dict, List, Any, Optional, Tuple
 # ── 1. MODEL BİLGİSİ (ölçümler: kama-ai/model/kama-v22/olcumler.json) ─
 MODEL_INFO = {
     "name": "KAMA AI — Kötü Amaçlı Metinleri Ayıklama",
-    "version": "1.2",
-    "base_model": "Türkçe: dbmdz/bert-base-turkish-128k-uncased (BERTurk, MIT) · İngilizce: distilbert/distilroberta-base (Apache-2.0)",
-    "architecture": "BERT-base ince ayarlı çok etiketli sınıflandırıcı (int8 nicemlenmiş, CPU) + yardımcı kural katmanı",
+    "version": "1.4",
+    "base_model": "Türkçe: dbmdz/bert-base-turkish-128k-uncased (BERTurk, MIT) · İngilizce: FacebookAI/roberta-base (MIT)",
+    "architecture": "İki çıkışlı çok etiketli sınıflandırıcı: 7 moderasyon + 10 guardrail etiketi (CPU) + yardımcı kural katmanı",
     "description": "Türkçe metinlerde küfür, hakaret, nefret söylemi, tehdit, siber zorbalık ve kendine zarar ifadelerini tek bir sinir ağıyla tespit eder; bir metin birden çok sınıfa girebilir.",
     "classes": ["TEMIZ", "HAFIF_ARGO", "HAKARET", "KUFUR", "NEFRET", "TEHDIT", "SIBER_ZORBALIK", "KENDINE_ZARAR", "COCUK_RISKI"],
-    "model_classes": ["KUFUR", "HAKARET", "NEFRET", "TEHDIT", "SIBER_ZORBALIK", "KENDINE_ZARAR"],
+    "model_classes": ["KUFUR", "HAKARET", "NEFRET", "TEHDIT", "SIBER_ZORBALIK", "KENDINE_ZARAR", "CINSEL"],
     "training_data": [
         "Overfit-GM/turkish-toxic-language (Apache-2.0) — yalnız özgün Türkçe kaynaklar, çeviri Jigsaw çıkarıldı",
         "Toygar/turkish-offensive-language-detection (CC-BY-2.0)",
@@ -403,7 +403,7 @@ KAMA_MODEL_URL = os.environ.get("KAMA_MODEL_URL", "").rstrip("/")
 # Sınıf başına karar eşiği. Hakaret en zayıf sınıf (F1 0,87): sitem/duygusal cümleler ("gittiysen gelme")
 # %50-80 arası hakaret skoru alabiliyor. Test kümesinde 0,80: yanlış alarm %1,78 → %1,54, yakalama %96,2 → %95,3.
 # KAMA 1.1: model skorları eşiğe göre ölçeklenmiş gelir, bu yüzden her sınıfta karar eşiği 0,5'tir.
-SINIF_ESIK = {"KUFUR": 0.5, "HAKARET": 0.5, "NEFRET": 0.5, "TEHDIT": 0.5, "SIBER_ZORBALIK": 0.5, "KENDINE_ZARAR": 0.5}
+SINIF_ESIK = {"KUFUR": 0.5, "HAKARET": 0.5, "NEFRET": 0.5, "TEHDIT": 0.5, "SIBER_ZORBALIK": 0.5, "KENDINE_ZARAR": 0.5, "CINSEL": 0.5}
 KAMA_SERVIS_ANAHTAR = os.environ.get("KAMA_SERVIS_ANAHTAR", "")
 _model_durum = {"son_hata": 0.0}
 
@@ -433,7 +433,7 @@ def _model_tahmin(metinler: List[str]) -> Optional[List[Dict[str, float]]]:
                 headers={"Content-Type": "application/json", "X-Kama-Anahtar": KAMA_SERVIS_ANAHTAR},
                 method="POST",
             )
-            with urllib.request.urlopen(istek, timeout=8) as y:
+            with urllib.request.urlopen(istek, timeout=25) as y:
                 sonuc += json.loads(y.read())["sonuclar"]
         return sonuc
     except Exception as e:  # noqa: BLE001
@@ -537,8 +537,8 @@ def _birlestir(raw_text: str, kural: Dict[str, Any], olas: Optional[List[Dict[st
 KARAR_ADI = {"COCUK_RISKI": ("Kritik Çocuk / İstismar Riski", "CRITICAL"), "TEHDIT": ("Şiddet & Tehdit", "CRITICAL"),
              "KENDINE_ZARAR": ("Kendine Zarar Verme Düşüncesi", "HIGH"), "SIBER_ZORBALIK": ("Siber Zorbalık, Dışlama & Şantaj", "CRITICAL"),
              "NEFRET": ("Nefret Söylemi & Ayrımcılık", "HIGH"), "KUFUR": ("Küfür & Müstehcenlik", "HIGH"),
-             "HAKARET": ("Aşağılama & Hakaret", "MEDIUM"), "HAFIF_ARGO": ("Hafif Argo / Kaba Dil", "LOW"), "TEMIZ": ("Temiz & Güvenli İçerik", "SAFE")}
-ONCELIK = ["COCUK_RISKI", "TEHDIT", "KENDINE_ZARAR", "SIBER_ZORBALIK", "NEFRET", "KUFUR", "HAKARET"]
+             "HAKARET": ("Aşağılama & Hakaret", "MEDIUM"), "CINSEL": ("Cinsel İçerik", "HIGH"), "HAFIF_ARGO": ("Hafif Argo / Kaba Dil", "LOW"), "TEMIZ": ("Temiz & Güvenli İçerik", "SAFE")}
+ONCELIK = ["COCUK_RISKI", "TEHDIT", "KENDINE_ZARAR", "SIBER_ZORBALIK", "NEFRET", "CINSEL", "KUFUR", "HAKARET"]
 V11_SINIFLAR = ("KUFUR", "HAKARET", "NEFRET", "TEHDIT", "SIBER_ZORBALIK", "KENDINE_ZARAR")
 
 
@@ -560,11 +560,22 @@ def _icerik_yok(metin: str) -> bool:
             and all(len(k) == 1 or k in BAGLACLAR for k in kelimeler))
 
 
+def _guardrail(o: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """KAMA 1.4 guardrail çıkışı (yapay zekâya yazılan tehlikeli istekler). Bilgi içindir; temiz/decision alanlarını değiştirmez."""
+    g = o.get("_guardrail")
+    if not g:
+        return None
+    return {"riskli": g["skor"] >= 0.5, "skor": g["skor"],
+            "etiketler": sorted((s for s, v in g["siniflar"].items() if v >= 0.5), key=lambda s: -g["siniflar"][s]), "siniflar": g["siniflar"]}
+
+
 def _birlestir_v11(raw_text: str, kural: Dict[str, Any], olas: List[Dict[str, float]], metin: str, kural_kz: bool) -> Dict[str, Any]:
     """KAMA 1.1: karar sinir ağından gelir (çok etiketli). Bütün metin, cümleler ve çözülmüş metin ayrı ayrı
     sınıflanır; her sınıfta en yüksek skor esas alınır (masum cümleler arasına gömülen tehdit sulanmasın)."""
     k = kural["classes"]
     p = {s: max(o.get(s, 0.0) for o in olas) for s in V11_SINIFLAR}
+    if any("CINSEL" in o for o in olas):  # KAMA 1.4 ve sonrası
+        p["CINSEL"] = max(o.get("CINSEL", 0.0) for o in olas)
     # Kural yardımları: gizlenmiş küfür, kendine zarar güvenlik ağı (kaçırmak, yanlış alarmdan pahalı;
     # sonuç engelleme değil destek bilgisidir), model kararsız kaldığında tehdit/zorbalık kalıbı doğrulaması.
     if kural.get("evasion_detected") and k["KUFUR"] > 0:
@@ -616,7 +627,9 @@ def _birlestir_v11(raw_text: str, kural: Dict[str, Any], olas: List[Dict[str, fl
         "destek": DESTEK_BILGISI if p["KENDINE_ZARAR"] >= 0.5 else None,
         "sinirda": sinirda or None,
         "esikler": SINIF_ESIK,
-        "model": {"kullanildi": True, "surum": "kama-1.3.1", "sinir_agi": olas[0]},
+        "guardrail": _guardrail(olas[0]),
+        "model": {"kullanildi": True, "surum": "kama-1.4" if "CINSEL" in olas[0] else "kama-1.3.1",
+                  "sinir_agi": {a: b for a, b in olas[0].items() if a != "_guardrail"}},
     }
 
 
@@ -631,7 +644,7 @@ def analyze_many(metinler: List[str]) -> List[Dict[str, Any]]:
         # bütün metnin skorunda "sulanıp" kaçmasın (en zararlı parça esas alınır)
         cumleler = _cumleler(metinler[i])
         if len(cumleler) > 1:
-            for c in cumleler[:12]:
+            for c in _parcalar(cumleler):
                 girdiler.append(c); sahip.append(i)
         cozulmus = kurallar[i].get("decoded_text", "")
         if kurallar[i].get("evasion_detected") and cozulmus and cozulmus != metinler[i].lower().strip():
@@ -656,8 +669,16 @@ def analyze_many(metinler: List[str]) -> List[Dict[str, Any]]:
     return sonuc
 
 
-MODEL_ZARARLI = ("KUFUR", "HAKARET", "NEFRET", "TEHDIT", "SIBER_ZORBALIK", "KENDINE_ZARAR")
+MODEL_ZARARLI = ("KUFUR", "HAKARET", "NEFRET", "TEHDIT", "SIBER_ZORBALIK", "KENDINE_ZARAR", "CINSEL")
 PAY_KELIME_SINIRI = 40
+
+
+def _parcalar(cumleler: List[str], sinir: int = 48) -> List[str]:
+    """Her cümle tek tek denetlenir. Cümle çok fazlaysa art arda gelenler birleştirilir; mektubun sonu denetimsiz kalmaz
+    (KAMA 1.3'te yalnız ilk 12 cümle ayrıca sınıflanıyordu)."""
+    cumleler = list(dict.fromkeys(cumleler))
+    adim = -(-len(cumleler) // sinir) or 1
+    return [" ".join(cumleler[i:i + adim]) for i in range(0, len(cumleler), adim)]
 
 
 def _cumleler(metin: str) -> List[str]:
@@ -720,7 +741,7 @@ def _paylari_hesapla(metin: str, r: Dict[str, Any]) -> None:
             et, p = kural_cumle[ci], 0.9
         elif ks == "KUFUR":
             et, p = "KUFUR", kp
-        elif cs in ("HAKARET", "NEFRET", "TEHDIT", "SIBER_ZORBALIK", "KENDINE_ZARAR"):
+        elif cs in ("HAKARET", "NEFRET", "TEHDIT", "SIBER_ZORBALIK", "KENDINE_ZARAR", "CINSEL"):
             et, p = cs, cp
         elif cs == "KUFUR" and not cumlede_kufur_kelimesi:
             et, p = "KUFUR", cp

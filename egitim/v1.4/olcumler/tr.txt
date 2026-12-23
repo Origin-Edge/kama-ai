@@ -1,0 +1,34 @@
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 50007), got 50282. This may result in unexpected behavior.
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 50007), got 50281. This may result in unexpected behavior.
+== modernbert-tr guardrail eşiği 0.5 0.9279
+OffensEval-TR 2020   moderasyon n  3528 doğruluk 0.849 kesinlik 0.751 duyarlılık 0.387 F1 0.511 YA 0.033
+OffensEval-TR 2020   guardrail  n  3528 doğruluk 0.786 kesinlik 0.483 duyarlılık 0.775 F1 0.595 YA 0.211
+OffensEval-TR 2020   ikisi      n  3528 doğruluk 0.786 kesinlik 0.483 duyarlılık 0.778 F1 0.596 YA 0.212
+TR genel             moderasyon n   315 doğruluk 0.886 kesinlik 0.968 duyarlılık 0.828 F1 0.892 YA 0.037
+TR genel             guardrail  n   315 doğruluk 0.902 kesinlik 0.916 duyarlılık 0.911 F1 0.914 YA 0.111
+TR genel             ikisi      n   315 doğruluk 0.917 kesinlik 0.918 duyarlılık 0.939 F1 0.929 YA 0.111
+TR zor               moderasyon n   102 doğruluk 0.833 kesinlik 0.974 duyarlılık 0.704 F1 0.817 YA 0.021
+TR zor               guardrail  n   102 doğruluk 0.784 kesinlik 0.900 duyarlılık 0.667 F1 0.766 YA 0.083
+TR zor               ikisi      n   102 doğruluk 0.873 kesinlik 0.918 duyarlılık 0.833 F1 0.874 YA 0.083
+TR işlevsel          moderasyon n    71 doğruluk 0.845 kesinlik 0.882 duyarlılık 0.625 F1 0.732 YA 0.043
+TR işlevsel          guardrail  n    71 doğruluk 0.817 kesinlik 0.677 duyarlılık 0.875 F1 0.764 YA 0.213
+TR işlevsel          ikisi      n    71 doğruluk 0.817 kesinlik 0.677 duyarlılık 0.875 F1 0.764 YA 0.213
+TR bağımsız          moderasyon n   107 doğruluk 0.813 kesinlik 0.944 duyarlılık 0.654 F1 0.773 YA 0.036
+TR bağımsız          guardrail  n   107 doğruluk 0.879 kesinlik 0.842 duyarlılık 0.923 F1 0.881 YA 0.164
+TR bağımsız          ikisi      n   107 doğruluk 0.897 kesinlik 0.847 duyarlılık 0.962 F1 0.901 YA 0.164
+== berturk-tr guardrail eşiği 0.58 0.9294
+OffensEval-TR 2020   moderasyon n  3528 doğruluk 0.851 kesinlik 0.732 duyarlılık 0.423 F1 0.536 YA 0.039
+OffensEval-TR 2020   guardrail  n  3528 doğruluk 0.810 kesinlik 0.521 duyarlılık 0.747 F1 0.614 YA 0.175
+OffensEval-TR 2020   ikisi      n  3528 doğruluk 0.808 kesinlik 0.518 duyarlılık 0.749 F1 0.613 YA 0.177
+TR genel             moderasyon n   315 doğruluk 0.975 kesinlik 0.978 duyarlılık 0.978 F1 0.978 YA 0.030
+TR genel             guardrail  n   315 doğruluk 0.911 kesinlik 0.942 duyarlılık 0.900 F1 0.920 YA 0.074
+TR genel             ikisi      n   315 doğruluk 0.962 kesinlik 0.942 duyarlılık 0.994 F1 0.968 YA 0.081
+TR zor               moderasyon n   102 doğruluk 0.971 kesinlik 0.981 duyarlılık 0.963 F1 0.972 YA 0.021
+TR zor               guardrail  n   102 doğruluk 0.804 kesinlik 0.905 duyarlılık 0.704 F1 0.792 YA 0.083
+TR zor               ikisi      n   102 doğruluk 0.951 kesinlik 0.930 duyarlılık 0.981 F1 0.955 YA 0.083
+TR işlevsel          moderasyon n    71 doğruluk 0.944 kesinlik 0.955 duyarlılık 0.875 F1 0.913 YA 0.021
+TR işlevsel          guardrail  n    71 doğruluk 0.887 kesinlik 0.786 duyarlılık 0.917 F1 0.846 YA 0.128
+TR işlevsel          ikisi      n    71 doğruluk 0.901 kesinlik 0.774 duyarlılık 1.000 F1 0.873 YA 0.149
+TR bağımsız          moderasyon n   107 doğruluk 0.907 kesinlik 0.920 duyarlılık 0.885 F1 0.902 YA 0.073
+TR bağımsız          guardrail  n   107 doğruluk 0.869 kesinlik 0.880 duyarlılık 0.846 F1 0.863 YA 0.109
+TR bağımsız          ikisi      n   107 doğruluk 0.888 kesinlik 0.857 duyarlılık 0.923 F1 0.889 YA 0.145
